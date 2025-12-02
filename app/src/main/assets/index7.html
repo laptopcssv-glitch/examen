@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Depuración y Seguridad en el Desarrollo de Apps</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 20px; line-height: 1.6; }
+        h1 { color: #0d47a1; }
+        h2 { color: #1565c0; }
+        .card {
+            background: white; padding: 18px; margin-top: 18px; border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        ul { margin-left: 20px; }
+        pre {
+            background: #1c1c1c; color: #00ff88; padding: 12px; border-radius: 6px;
+            overflow-x: auto; font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Depuración y Seguridad en el Desarrollo de Aplicaciones</h1>
+
+<div class="card">
+    <h2>¿Qué es la depuración?</h2>
+    <p>
+        La depuración es el proceso de identificar, analizar y corregir errores o fallos
+        dentro de una aplicación.
+        Permite detectar problemas en el código, errores de lógica, fallos de rendimiento
+        y comportamientos inesperados.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Tipos de errores que se depuran</h2>
+    <ul>
+        <li><strong>Errores de sintaxis:</strong> fallos al escribir código.</li>
+        <li><strong>Errores de ejecución:</strong> ocurren mientras corre la app.</li>
+        <li><strong>Errores lógicos:</strong> el código funciona, pero hace lo incorrecto.</li>
+        <li><strong>Errores de rendimiento:</strong> lentitud, memoria alta, bloqueos.</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Proceso de depuración</h2>
+    <ol>
+        <li>Reproducir el error en un entorno controlado.</li>
+        <li>Analizar mensajes de log y evidencias.</li>
+        <li>Identificar el origen del fallo.</li>
+        <li>Modificar el código para corregirlo.</li>
+        <li>Probar nuevamente y validar.</li>
+    </ol>
+
+    <h3>Ejemplo de impresión de logs</h3>
+    <pre>
+console.log("Valor de usuario:", usuario);
+console.error("Ocurrió un error:", e);
+    </pre>
+</div>
+
+<div class="card">
+    <h2>Herramientas de depuración</h2>
+    <ul>
+        <li><strong>Android Studio Logcat</strong> – ver errores y eventos en Android.</li>
+        <li><strong>Xcode Debugger</strong> – depuración en iOS.</li>
+        <li><strong>Chrome DevTools</strong> – depurar apps web y híbridas.</li>
+        <li><strong>Simuladores y emuladores</strong> – probar sin un dispositivo físico.</li>
+        <li><strong>Breakpoints</strong> – detener la ejecución en líneas específicas.</li>
+    </ul>
+</div>
+
+<!-- ========================================================== -->
+<!-- SEGURIDAD EN EL DESARROLLO -->
+<!-- ========================================================== -->
+
+<div class="card">
+    <h1>Seguridad en el Desarrollo de Apps</h1>
+</div>
+
+<div class="card">
+    <h2>¿Qué es la seguridad en apps?</h2>
+    <p>
+        La seguridad en el desarrollo de aplicaciones consiste en aplicar técnicas, buenas prácticas
+        y controles para proteger la información del usuario, evitar accesos no autorizados y
+        prevenir ataques.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Amenazas comunes en aplicaciones</h2>
+    <ul>
+        <li><strong>Inyección SQL</strong> – manipulación de bases de datos.</li>
+        <li><strong>Intercepción de datos</strong> – robo de información por redes inseguras.</li>
+        <li><strong>Fugas de datos</strong> – archivos expuestos o mal configurados.</li>
+        <li><strong>Ingeniería inversa</strong> – manipulación del APK o IPA.</li>
+        <li><strong>Acceso no autorizado</strong> – contraseñas débiles o sin cifrado.</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Mecanismos y prácticas de seguridad</h2>
+
+    <h3>1. Uso de HTTPS siempre</h3>
+    <p>Protege la información transmitida entre la app y el servidor.</p>
+
+    <h3>2. Cifrado de datos sensibles</h3>
+    <p>Las contraseñas y tokens no deben guardarse en texto plano.</p>
+
+    <h3>3. Autenticación segura</h3>
+    <ul>
+        <li>OAuth 2.0</li>
+        <li>JWT (JSON Web Tokens)</li>
+        <li>Verificación en dos pasos</li>
+    </ul>
+
+    <h3>4. Validación del lado del servidor</h3>
+    <p>Incluso si la app valida datos, el servidor debe validar todo nuevamente.</p>
+
+    <h3>5. Permisos mínimos</h3>
+    <p>Solo solicitar permisos realmente necesarios.</p>
+
+    <h3>6. Firmar aplicaciones</h3>
+    <p>Evita modificación del APK o IPA.</p>
+</div>
+
+<div class="card">
+    <h2>Ejemplo de cifrado básico (JavaScript con Crypto API)</h2>
+    <pre>
+// Crear hash SHA-256 de un texto
+async function hash(texto) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(texto);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hash))
+                .map(b => b.toString(16).padStart(2, "0"))
+                .join("");
+}
+
+hash("contraseña123").then(console.log);
+    </pre>
+</div>
+
+<div class="card">
+    <h2>Buenas prácticas de seguridad</h2>
+    <ul>
+        <li>Evitar dejar claves o contraseñas dentro del código.</li>
+        <li>Limitar intentos de inicio de sesión.</li>
+        <li>Actualizar librerías y dependencias.</li>
+        <li>Separar ambiente de producción y pruebas.</li>
+        <li>Configurar correctamente Firewalls y reglas de acceso.</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Conclusión</h2>
+    <p>
+        La depuración permite detectar problemas y mejorar el rendimiento de las aplicaciones,
+        mientras que la seguridad garantiza la protección de los datos y usuarios.
+        Ambas son partes esenciales del desarrollo profesional de apps móviles y deben
+        aplicarse desde el inicio del proyecto.
+    </p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Sensores en Dispositivos Móviles</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; padding: 20px; line-height: 1.6; }
+        h1 { color: #0d47a1; }
+        h2 { color: #1e88e5; }
+        .card {
+            background: white; padding: 18px; margin-top: 18px; border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        pre {
+            background: #1a1a1a; color: #00ff00; padding: 12px; border-radius: 6px;
+            overflow-x: auto; font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Gestión de Sensores en Dispositivos Móviles</h1>
+
+<div class="card">
+    <h2>¿Qué es la gestión de sensores?</h2>
+    <p>
+        La gestión de sensores es el proceso mediante el cual una aplicación móvil
+        detecta, habilita, solicita permisos, obtiene la información y procesa los
+        datos de los sensores del dispositivo.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Tipos de sensores comunes en móviles</h2>
+    <ul>
+        <li><strong>Acelerómetro:</strong> movimiento y vibración.</li>
+        <li><strong>Giroscopio:</strong> rotación.</li>
+        <li><strong>Magnetómetro:</strong> brújula.</li>
+        <li><strong>Sensor de proximidad:</strong> detectar cercanía.</li>
+        <li><strong>Sensor de luz:</strong> medir brillo ambiental.</li>
+        <li><strong>Barómetro:</strong> presión del aire.</li>
+        <li><strong>GPS:</strong> ubicación global.</li>
+    </ul>
+</div>
+
+<!-- ============================= -->
+<!-- PROCESOS DE GESTIÓN DE SENSORES -->
+<!-- ============================= -->
+
+<div class="card">
+    <h2>1. Habilitación del sensor</h2>
+    <p>
+        Para habilitar un sensor, la aplicación debe:
+    </p>
+    <ul>
+        <li>Verificar si el sensor está disponible en el dispositivo.</li>
+        <li>Solicitar permiso si es necesario (GPS, movimientos, etc.).</li>
+        <li>Inicializar el sensor o registrarse a sus eventos.</li>
+    </ul>
+
+    <h3>Ejemplo (Geolocalización – GPS)</h3>
+    <pre>
+// Comprobar si el navegador soporta GPS
+if ("geolocation" in navigator) {
+    console.log("GPS disponible");
+} else {
+    console.log("GPS NO soportado");
+}
+    </pre>
+</div>
+
+<div class="card">
+    <h2>2. Obtención de datos del sensor</h2>
+    <p>
+        Una vez habilitado, la aplicación puede leer los datos que el sensor genera
+        de manera continua o bajo demanda.
+    </p>
+
+    <h3>Ejemplo: obtener GPS</h3>
+    <pre>
+navigator.geolocation.getCurrentPosition(pos => {
+    console.log("Latitud:", pos.coords.latitude);
+    console.log("Longitud:", pos.coords.longitude);
+});
+    </pre>
+
+    <h3>Ejemplo: obtener datos del Acelerómetro</h3>
+    <pre>
+window.addEventListener("devicemotion", e => {
+    console.log("X:", e.acceleration.x);
+    console.log("Y:", e.acceleration.y);
+    console.log("Z:", e.acceleration.z);
+});
+    </pre>
+
+    <h3>Ejemplo: Giroscopio</h3>
+    <pre>
+window.addEventListener("deviceorientation", e => {
+    console.log("Alpha:", e.alpha);
+    console.log("Beta :", e.beta);
+    console.log("Gamma:", e.gamma);
+});
+    </pre>
+</div>
+
+<div class="card">
+    <h2>3. Procesamiento de la información</h2>
+    <p>
+        Los datos de los sensores deben interpretarse para convertirlos en
+        acciones útiles, por ejemplo:
+    </p>
+
+    <ul>
+        <li>Usar GPS → mostrar mapa o calcular distancia.</li>
+        <li>Acelerómetro → medir pasos o detectar caídas.</li>
+        <li>Giroscopio → controlar rotación en juegos.</li>
+        <li>Sensor de luz → ajustar brillo automático.</li>
+        <li>Magnetómetro → orientar brújula.</li>
+    </ul>
+
+    <h3>Ejemplo: detectar si el usuario está caminando (acelerómetro)</h3>
+    <pre>
+window.addEventListener("devicemotion", e => {
+    let fuerza = Math.abs(e.acceleration.x) +
+                 Math.abs(e.acceleration.y) +
+                 Math.abs(e.acceleration.z);
+
+    if (fuerza > 15) {
+        console.log("El usuario está caminando o corriendo");
+    }
+});
+    </pre>
+
+    <h3>Ejemplo: usar GPS para medir distancia entre dos puntos</h3>
+    <pre>
+function calcularDistancia(lat1, lon1, lat2, lon2) {
+    const R = 6371; // radio de la Tierra en km
+    const dLat = (lat2-lat1) * Math.PI/180;
+    const dLon = (lon2-lon1) * Math.PI/180;
+    const a =
+      Math.sin(dLat/2)**2 +
+      Math.cos(lat1*Math.PI/180) *
+      Math.cos(lat2*Math.PI/180) *
+      Math.sin(dLon/2)**2;
+
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+    </pre>
+</div>
+
+<div class="card">
+    <h2>Flujo completo de gestión de sensores</h2>
+    <ol>
+        <li><strong>Detectar</strong> si el sensor está disponible.</li>
+        <li><strong>Solicitar permisos</strong> si el sensor lo requiere.</li>
+        <li><strong>Habilitar</strong> el sensor registrándose a sus eventos.</li>
+        <li><strong>Obtener</strong> los datos generados.</li>
+        <li><strong>Procesar y analizar</strong> la información.</li>
+        <li><strong>Usar</strong> el resultado en la aplicación (mapa, pasos, juegos, etc.).</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>Conclusión</h2>
+    <p>
+        La gestión de sensores es fundamental para que los dispositivos móviles
+        interactúen con el mundo real.
+        Habilitar, obtener y procesar los datos correctamente permite desarrollar
+        aplicaciones de navegación, salud, juegos, realidad aumentada y muchas más.
+    </p>
+</div>
+
+</body>
+</html>

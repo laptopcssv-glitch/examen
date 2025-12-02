@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicios y Notificaciones en Apps</title>
+    <style>
+        body { font-family: Arial; background: #f3f3f3; padding: 20px; line-height: 1.6; }
+        h1 { color: #0d47a1; }
+        h2 { color: #1565c0; }
+        .card {
+            background: white; padding: 18px; margin-top: 18px; border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        pre {
+            background: #1a1a1a; color: #00ff88; padding: 12px; border-radius: 6px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Servicios y Notificaciones en Aplicaciones Móviles</h1>
+
+<div class="card">
+    <h2>¿Qué son los servicios en una app?</h2>
+    <p>
+        Un servicio es un componente que puede ejecutarse en segundo plano, incluso si
+        la aplicación no está abierta.
+        Se utilizan para:
+    </p>
+    <ul>
+        <li>Recibir notificaciones push</li>
+        <li>Sincronizar datos</li>
+        <li>Reproducir música en background</li>
+        <li>Realizar tareas periódicas</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>¿Qué son las notificaciones?</h2>
+    <p>
+        Las notificaciones son mensajes que el dispositivo muestra al usuario aun si la app está
+        cerrada.
+        Se usan para avisos importantes, recordatorios, mensajes nuevos o actualizaciones.
+    </p>
+</div>
+
+<!-- =========================== -->
+<!-- DEFINICIÓN DEL TRATAMIENTO -->
+<!-- =========================== -->
+
+<div class="card">
+    <h2>Tratamiento de Notificaciones</h2>
+    <p>
+        El tratamiento de notificaciones es el proceso mediante el cual la aplicación:
+    </p>
+
+    <ol>
+        <li><strong>Solicita permiso</strong> para recibir notificaciones.</li>
+        <li><strong>Registra un token</strong> que identifica al dispositivo.</li>
+        <li><strong>Recibe notificaciones</strong> desde el proveedor de contenido.</li>
+        <li><strong>Procesa el contenido</strong> (texto, imágenes, acciones).</li>
+        <li><strong>Muestra la notificación</strong> al usuario.</li>
+    </ol>
+
+    <h3>Ejemplo en Web con la API Notification</h3>
+    <pre>
+// Solicitar permiso
+Notification.requestPermission().then(state => {
+    console.log("Permiso:", state);
+});
+
+// Mostrar una notificación
+new Notification("Título", {
+    body: "Mensaje de ejemplo",
+    icon: "icono.png"
+});
+    </pre>
+</div>
+
+<!-- =============================== -->
+<!-- PROCESO DE IMPLEMENTACIÓN PUSH -->
+<!-- =============================== -->
+
+<div class="card">
+    <h2>Proceso de Implementación de Notificaciones Push</h2>
+    <p>
+        Las apps móviles (Android, iOS, híbridas y PWA) siguen estos pasos:
+    </p>
+
+    <ol>
+        <li><strong>Registrar el dispositivo</strong>
+            El sistema genera un <strong>token único</strong> para enviar mensajes.</li>
+
+        <li><strong>Enviar el token al servidor</strong>
+            El servidor guarda el token del usuario.</li>
+
+        <li><strong>Servidor envía el mensaje</strong>
+            Se manda la notificación al proveedor (Firebase, Apple, etc.).</li>
+
+        <li><strong>Proveedor entrega al dispositivo</strong></li>
+
+        <li><strong>La app procesa y muestra la notificación</strong></li>
+    </ol>
+
+    <h3>Flujo general</h3>
+    <pre>
+App → Token → Servidor → Firebase/Apple → Dispositivo → Notificación
+    </pre>
+</div>
+
+<!-- =========================== -->
+<!-- PROVEEDORES DE CONTENIDO -->
+<!-- =========================== -->
+
+<div class="card">
+    <h2>Proveedores de Contenido para Notificaciones</h2>
+
+    <h3>1. Firebase Cloud Messaging (FCM)</h3>
+    <ul>
+        <li>Más usado en Android</li>
+        <li>Gratuito</li>
+        <li>Permite enviar notificaciones push y mensajes en segundo plano</li>
+    </ul>
+
+    <h3>2. Apple Push Notification Service (APNs)</h3>
+    <ul>
+        <li>Obligatorio para iOS</li>
+        <li>Requiere cuenta de desarrollador Apple</li>
+        <li>Muy seguro y rápido</li>
+    </ul>
+
+    <h3>3. OneSignal</h3>
+    <ul>
+        <li>Gratis y fácil de configurar</li>
+        <li>Compatible con iOS, Android, Web</li>
+    </ul>
+
+    <h3>4. AWS SNS (Amazon Simple Notification Service)</h3>
+    <ul>
+        <li>Servicios empresariales</li>
+        <li>Multi plataforma</li>
+    </ul>
+</div>
+
+<!-- =========================== -->
+<!-- SERVICIOS EN LA NUBE -->
+<!-- =========================== -->
+
+<div class="card">
+    <h2>Servicios de Cómputo en la Nube</h2>
+    <p>Los principales proveedores para apps son:</p>
+
+    <h3>1. Firebase (Google)</h3>
+    <ul>
+        <li>Base de datos en tiempo real</li>
+        <li>Autenticación</li>
+        <li>Storage</li>
+        <li>Hosting</li>
+        <li>FCM para notificaciones</li>
+    </ul>
+
+    <h3>2. AWS (Amazon Web Services)</h3>
+    <ul>
+        <li>EC2 (servidores)</li>
+        <li>S3 (almacenamiento)</li>
+        <li>SNS (notificaciones)</li>
+        <li>Lambda (funciones sin servidor)</li>
+    </ul>
+
+    <h3>3. Microsoft Azure</h3>
+    <ul>
+        <li>Azure Notification Hubs</li>
+        <li>Bases de datos SQL</li>
+        <li>Servicios cognitivos</li>
+    </ul>
+
+    <h3>4. Google Cloud Platform</h3>
+    <ul>
+        <li>Compute Engine</li>
+        <li>Cloud Functions</li>
+        <li>Cloud Messaging</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Conclusión</h2>
+    <p>
+        Las notificaciones y servicios en segundo plano son una parte fundamental
+        de las aplicaciones modernas.
+        Su implementación requiere permisos del usuario, manejo de tokens,
+        uso de proveedores como Firebase o APNs,
+        y apoyo de servicios en la nube para realizar envíos masivos o programados.
+    </p>
+</div>
+
+</body>
+</html>

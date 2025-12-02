@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Principal</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #e9e9e9;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #0d47a1;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: block;
+            width: 320px;
+            margin: 15px auto;
+            padding: 15px;
+            background: #1565c0;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0d47a1;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<h1>Menú de Temas</h1>
+
+<a class="btn" href="./index3.html">Gestión de Sensores</a>
+    <script>
+    function registrar() {
+        let usuario = document.getElementById("reg_usuario").value;
+        let pass = document.getElementById("reg_pass").value;
+
+        localStorage.setItem("usuario", usuario);
+        localStorage.setItem("password", pass);
+
+        alert("Registro completado");
+    }
+
+    function login() {
+        let userIngresado = document.getElementById("login_usuario").value;
+        let passIngresado = document.getElementById("login_pass").value;
+
+        let userGuardado = localStorage.getItem("usuario");
+        let passGuardada = localStorage.getItem("password");
+
+        if (userIngresado === userGuardado && passIngresado === passGuardada) {
+            window.location.href = "index3.html";
+        } else {
+            document.getElementById("mensaje").innerHTML =
+                "❌ Usuario o contraseña incorrectos";
+        }
+    }
+    </script>
+<a class="btn" href="./index4.html">Procesos de Gestión de Sensores (Habilitación, Obtención, Información)</a>
+    <script>
+    function registrar() {
+        let usuario = document.getElementById("reg_usuario").value;
+        let pass = document.getElementById("reg_pass").value;
+
+        localStorage.setItem("usuario", usuario);
+        localStorage.setItem("password", pass);
+
+        alert("Registro completado");
+    }
+
+    function login() {
+        let userIngresado = document.getElementById("login_usuario").value;
+        let passIngresado = document.getElementById("login_pass").value;
+
+        let userGuardado = localStorage.getItem("usuario");
+        let passGuardada = localStorage.getItem("password");
+
+        if (userIngresado === userGuardado && passIngresado === passGuardada) {
+            window.location.href = "index4.html";
+        } else {
+            document.getElementById("mensaje").innerHTML =
+                "❌ Usuario o contraseña incorrectos";
+        }
+    }
+    </script>
+
+<a class="btn" href="./index5.html">Servicios y Notificaciones en Apps</a>
+    <script>
+    function registrar() {
+        let usuario = document.getElementById("reg_usuario").value;
+        let pass = document.getElementById("reg_pass").value;
+
+        localStorage.setItem("usuario", usuario);
+        localStorage.setItem("password", pass);
+
+        alert("Registro completado");
+    }
+
+    function login() {
+        let userIngresado = document.getElementById("login_usuario").value;
+        let passIngresado = document.getElementById("login_pass").value;
+
+        let userGuardado = localStorage.getItem("usuario");
+        let passGuardada = localStorage.getItem("password");
+
+        if (userIngresado === userGuardado && passIngresado === passGuardada) {
+            window.location.href = "index5.html";
+        } else {
+            document.getElementById("mensaje").innerHTML =
+                "❌ Usuario o contraseña incorrectos";
+        }
+    }
+    </script>
+<a class="btn" href="./index6.html">Librerías y Toolkits</a>
+    <script>
+    function registrar() {
+        let usuario = document.getElementById("reg_usuario").value;
+        let pass = document.getElementById("reg_pass").value;
+
+        localStorage.setItem("usuario", usuario);
+        localStorage.setItem("password", pass);
+
+        alert("Registro completado");
+    }
+
+    function login() {
+        let userIngresado = document.getElementById("login_usuario").value;
+        let passIngresado = document.getElementById("login_pass").value;
+
+        let userGuardado = localStorage.getItem("usuario");
+        let passGuardada = localStorage.getItem("password");
+
+        if (userIngresado === userGuardado && passIngresado === passGuardada) {
+            window.location.href = "index4.html";
+        } else {
+            document.getElementById("mensaje").innerHTML =
+                "❌ Usuario o contraseña incorrectos";
+        }
+    }
+    </script>
+
+<a class="btn" href="./index7.html">Depuración y Seguridad en Apps</a>
+    <script>
+    function registrar() {
+        let usuario = document.getElementById("reg_usuario").value;
+        let pass = document.getElementById("reg_pass").value;
+
+        localStorage.setItem("usuario", usuario);
+        localStorage.setItem("password", pass);
+
+        alert("Registro completado");
+    }
+
+    function login() {
+        let userIngresado = document.getElementById("login_usuario").value;
+        let passIngresado = document.getElementById("login_pass").value;
+
+        let userGuardado = localStorage.getItem("usuario");
+        let passGuardada = localStorage.getItem("password");
+
+        if (userIngresado === userGuardado && passIngresado === passGuardada) {
+            window.location.href = "index4.html";
+        } else {
+            document.getElementById("mensaje").innerHTML =
+                "❌ Usuario o contraseña incorrectos";
+        }
+    }
+    </script>
+
+<a class="btn" href="./index8.html">Empaquetado y Despliegue</a>
+    <script>
+    function registrar() {
+        let usuario = document.getElementById("reg_usuario").value;
+        let pass = document.getElementById("reg_pass").value;
+
+        localStorage.setItem("usuario", usuario);
+        localStorage.setItem("password", pass);
+
+        alert("Registro completado");
+    }
+
+    function login() {
+        let userIngresado = document.getElementById("login_usuario").value;
+        let passIngresado = document.getElementById("login_pass").value;
+
+        let userGuardado = localStorage.getItem("usuario");
+        let passGuardada = localStorage.getItem("password");
+
+        if (userIngresado === userGuardado && passIngresado === passGuardada) {
+            window.location.href = "index4.html";
+        } else {
+            document.getElementById("mensaje").innerHTML =
+                "❌ Usuario o contraseña incorrectos";
+        }
+    }
+    </script>
+
+<a class="btn" href="./index9.html">Plataformas y Canales de Distribución</a>
+    <script>
+    function registrar() {
+        let usuario = document.getElementById("reg_usuario").value;
+        let pass = document.getElementById("reg_pass").value;
+
+        localStorage.setItem("usuario", usuario);
+        localStorage.setItem("password", pass);
+
+        alert("Registro completado");
+    }
+
+    function login() {
+        let userIngresado = document.getElementById("login_usuario").value;
+        let passIngresado = document.getElementById("login_pass").value;
+
+        let userGuardado = localStorage.getItem("usuario");
+        let passGuardada = localStorage.getItem("password");
+
+        if (userIngresado === userGuardado && passIngresado === passGuardada) {
+            window.location.href = "index4.html";
+        } else {
+            document.getElementById("mensaje").innerHTML =
+                "❌ Usuario o contraseña incorrectos";
+        }
+    }
+    </script>
+
+</body>
+</html>

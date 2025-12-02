@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Empaquetado y Despliegue de Aplicaciones</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 20px; line-height: 1.6; }
+        h1 { color: #0d47a1; }
+        h2 { color: #1565c0; }
+        .card {
+            background: white; padding: 18px; margin-top: 18px; border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        ul { margin-left: 20px; }
+        pre {
+            background: #1c1c1c; color: #00ff88; padding: 12px; border-radius: 6px;
+            overflow-x: auto; font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Empaquetado y Despliegue de Aplicaciones</h1>
+
+<div class="card">
+    <h2>¿Qué es el empaquetado?</h2>
+    <p>
+        El empaquetado es el proceso de convertir una aplicación en un archivo instalable
+        que pueda ejecutarse en un dispositivo, ya sea Android, iOS, web o escritorio.
+    </p>
+
+    <h3>Objetivos del empaquetado:</h3>
+    <ul>
+        <li>Generar un instalador compatible con la plataforma.</li>
+        <li>Optimizar recursos y archivos de la app.</li>
+        <li>Firman digitalmente la aplicación.</li>
+        <li>Prepararla para ser publicada en una tienda o instalada manualmente.</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Tipos de empaquetado según la plataforma</h2>
+
+    <h3>Android</h3>
+    <ul>
+        <li><strong>APK:</strong> archivo instalable tradicional.</li>
+        <li><strong>AAB (Android App Bundle):</strong> formato moderno requerido por Google Play.</li>
+    </ul>
+
+    <h3>iOS</h3>
+    <ul>
+        <li><strong>IPA:</strong> paquete instalable para iPhone y iPad.</li>
+        <li>Requiere firmarse con una cuenta de desarrollador Apple.</li>
+    </ul>
+
+    <h3>Web / PWA</h3>
+    <ul>
+        <li>Se empaqueta como aplicación instalable (PWA).</li>
+        <li>No requiere APK ni IPA.</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Herramientas de empaquetado</h2>
+
+    <h3>Android</h3>
+    <ul>
+        <li>Android Studio</li>
+        <li>Gradle</li>
+        <li>Java SDK</li>
+    </ul>
+
+    <h3>iOS</h3>
+    <ul>
+        <li>Xcode</li>
+        <li>Apple Developer Tools</li>
+    </ul>
+
+    <h3>Multiplataforma</h3>
+    <ul>
+        <li>Flutter</li>
+        <li>React Native</li>
+        <li>Ionic + Capacitor</li>
+        <li>Cordova</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Proceso general de empaquetado</h2>
+    <ol>
+        <li>Configurar la app (versiones, permisos, íconos).</li>
+        <li>Compilar el código fuente.</li>
+        <li>Optimizar imágenes y recursos.</li>
+        <li>Firmar la app digitalmente (clave privada).</li>
+        <li>Generar el archivo APK, AAB o IPA.</li>
+    </ol>
+
+    <h3>Ejemplo de generación en Android Studio</h3>
+    <pre>
+Build → Generate Signed Bundle/APK → APK / AAB
+    </pre>
+
+    <h3>Ejemplo de creación de IPA en Xcode</h3>
+    <pre>
+Product → Archive → Distribute App → App Store / Ad Hoc / Enterprise
+    </pre>
+</div>
+
+<!-- ============================ -->
+<!-- DESPLIEGUE -->
+<!-- ============================ -->
+
+<div class="card">
+    <h1>Despliegue de Aplicaciones</h1>
+</div>
+
+<div class="card">
+    <h2>¿Qué es el despliegue?</h2>
+    <p>
+        El despliegue es el proceso de publicar una aplicación para que los usuarios
+        puedan descargarla, actualizarla o instalarla.
+        Puede ser en tiendas oficiales, servidores propios o directamente en dispositivos.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Formas de desplegar una aplicación</h2>
+
+    <h3>1. Publicación en tiendas oficiales</h3>
+    <ul>
+        <li>Google Play Store</li>
+        <li>Apple App Store</li>
+        <li>Huawei App Gallery</li>
+    </ul>
+
+    <h3>2. Distribución interna</h3>
+    <ul>
+        <li>Instalación manual de APK</li>
+        <li>TestFlight para iOS</li>
+        <li>Google Play Internal Testing</li>
+    </ul>
+
+    <h3>3. Distribución web</h3>
+    <ul>
+        <li>PWA (instalable desde navegador)</li>
+        <li>Descarga directa desde un servidor</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Proceso de despliegue en Google Play</h2>
+    <ol>
+        <li>Crear cuenta de desarrollador (pago único).</li>
+        <li>Subir archivo AAB.</li>
+        <li>Configurar ficha de la app: descripción, imágenes, categoría.</li>
+        <li>Completar política de privacidad y permisos.</li>
+        <li>Elegir pruebas internas o publicación directa.</li>
+        <li>Esperar revisión y aprobación.</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>Proceso de despliegue en App Store</h2>
+    <ol>
+        <li>Cuenta de desarrollador Apple (pago anual).</li>
+        <li>Crear archivo IPA firmado.</li>
+        <li>Subirlo a App Store Connect.</li>
+        <li>Configurar metadatos: título, imágenes, categoría.</li>
+        <li>Incluir políticas de privacidad y permisos.</li>
+        <li>Enviar a revisión (proceso más estricto).</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>Despliegue de una PWA (Web App)</h2>
+    <p>
+        Una PWA no necesita tienda, solo:
+    </p>
+    <ul>
+        <li>Hosting web</li>
+        <li>HTTPS obligatorio</li>
+        <li>Archivo manifest.json</li>
+        <li>Service Worker funcional</li>
+    </ul>
+    <p>
+        El usuario puede instalar la app desde el navegador.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Conclusión</h2>
+    <p>
+        El empaquetado y despliegue son etapas esenciales en el ciclo de desarrollo
+        de una aplicación.
+        Cada plataforma tiene formatos y reglas específicas, por lo que conocer
+        los procesos, herramientas y requisitos permite publicar apps de forma segura
+        y profesional.
+    </p>
+</div>
+
+</body>
+</html>
